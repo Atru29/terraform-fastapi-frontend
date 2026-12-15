@@ -1,0 +1,7 @@
+# Copiar a terraform.tfvars (no se sube a git).
+aws_region           = "us-east-1"
+project              = "fastapi"
+frontend_repository  = "Atru29/Front_end_example"
+frontend_branches    = ["main"]
+create_oidc_provider = true # false si la cuenta ya tiene token.actions.githubusercontent.com
+allowed_cidrs        = []   # opcional: ["<tu-ip>/32"] para probar la API directo en :8000
