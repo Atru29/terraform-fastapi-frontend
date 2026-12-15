@@ -77,3 +77,15 @@ variable "create_oidc_provider" {
   type        = bool
   default     = true
 }
+
+variable "frontend_owner_id" {
+  description = "ID numérico del dueño del repo en GitHub (claim sub con IDs)"
+  type        = number
+  default     = null
+}
+
+variable "frontend_repository_id" {
+  description = "ID numérico del repo en GitHub (claim sub con IDs)"
+  type        = number
+  default     = null
+}

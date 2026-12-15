@@ -14,6 +14,13 @@ data "aws_iam_openid_connect_provider" "github" {
 }
 
 locals {
+  owner = split("/", var.github_repository)[0]
+  repo  = split("/", var.github_repository)[1]
+
+  # Los repositorios nuevos envían el claim "sub" con los IDs numéricos inmutables:
+  # repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/RAMA
+  subject_repository = var.github_owner_id == null || var.github_repository_id == null ? var.github_repository : "${local.owner}@${var.github_owner_id}/${local.repo}@${var.github_repository_id}"
+
   provider_arn = var.create_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : data.aws_iam_openid_connect_provider.github[0].arn
 }
 
@@ -35,7 +42,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = [for b in var.github_branches : "repo:${var.github_repository}:ref:refs/heads/${b}"]
+      values   = [for b in var.github_branches : "repo:${local.subject_repository}:ref:refs/heads/${b}"]
     }
   }
 }

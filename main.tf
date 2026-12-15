@@ -82,6 +82,8 @@ module "github_oidc" {
   name                 = var.project
   github_repository    = var.frontend_repository
   github_branches      = var.frontend_branches
+  github_owner_id      = var.frontend_owner_id
+  github_repository_id = var.frontend_repository_id
   create_oidc_provider = var.create_oidc_provider
   bucket_arn           = module.frontend.bucket_arn
   distribution_arn     = module.frontend.distribution_arn

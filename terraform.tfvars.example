@@ -5,3 +5,7 @@ frontend_repository  = "Atru29/Front_end_example"
 frontend_branches    = ["main"]
 create_oidc_provider = true # false si la cuenta ya tiene token.actions.githubusercontent.com
 allowed_cidrs        = []   # opcional: ["<tu-ip>/32"] para probar la API directo en :8000
+
+# IDs que GitHub incluye en el token OIDC (repo:owner@ID/repo@ID:...)
+frontend_owner_id      = 83994039
+frontend_repository_id = 1412694109

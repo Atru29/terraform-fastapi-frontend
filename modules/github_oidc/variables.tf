@@ -31,3 +31,15 @@ variable "bucket_arn" {
 variable "distribution_arn" {
   type = string
 }
+
+variable "github_owner_id" {
+  description = "ID numérico del dueño (solo si GitHub envía el sub con IDs)"
+  type        = number
+  default     = null
+}
+
+variable "github_repository_id" {
+  description = "ID numérico del repositorio (solo si GitHub envía el sub con IDs)"
+  type        = number
+  default     = null
+}
