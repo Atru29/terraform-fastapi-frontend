@@ -23,6 +23,22 @@ GitHub Actions (repo React) ──OIDC──► rol IAM ──► s3 sync + crea
 
 **Por qué hay un ALB:** CloudFront necesita un origen con nombre DNS estable, y la IP de una tarea Fargate cambia. Además, la página es HTTPS y el navegador bloquearía llamadas HTTP directas a la API.
 
+## Cumplimiento del laboratorio
+
+Sitio: https://d17g0urn6ipoav.cloudfront.net · Frontend: https://github.com/Atru29/Front_end_example · Salidas reales: [evidencias/resultados.md](evidencias/resultados.md)
+
+| Requisito | Dónde se cumple | Evidencia |
+| --- | --- | --- |
+| Repositorio Terraform separado | Este repositorio | — |
+| Extender VPC existente | [`main.tf`](main.tf), módulo externo `terraform-aws-modules/vpc/aws` | ALB y tareas en sus subredes |
+| Extender ECR existente | [`modules/ecr`](modules/ecr/main.tf) | Imagen `fastapi:prod` |
+| Extender ECS existente | [`modules/ecs`](modules/ecs/main.tf): se añade el registro en el ALB | `/api/health` → 200 |
+| S3 privado | [`modules/frontend`](modules/frontend/main.tf): bloqueo de acceso público y cifrado | GET directo a S3 → 403 |
+| CloudFront | [`modules/frontend`](modules/frontend/main.tf): sitio y `/api/*` | `/` → 200, HTTP → 301 |
+| OAC | `aws_cloudfront_origin_access_control` + política con `AWS:SourceArn` | Solo esta distribución lee el bucket |
+| IAM | [`modules/github_oidc`](modules/github_oidc/main.tf): proveedor OIDC y rol de mínimo privilegio | Trust limitado al repo y a `main` |
+| La infraestructura crea recursos; el pipeline despliega | Terraform no sube el build; lo hace GitHub Actions del frontend | Workflow en verde e invalidación `Completed` |
+
 ## Uso
 
 ```bash
