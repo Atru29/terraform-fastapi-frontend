@@ -75,8 +75,20 @@ module "frontend" {
   api_origin_domain = module.alb.dns_name
 }
 
-# OIDC para GitHub Actions + rol con permisos mínimos de despliegue.
+# AWS controla el pipeline: CodeConnections -> CodePipeline V2 -> CodeBuild -> S3.
+module "codepipeline" {
+  source = "./modules/codepipeline"
+
+  name              = var.project
+  github_repository = var.frontend_repository
+  branch            = var.frontend_branches[0]
+  site_bucket_name  = module.frontend.bucket_name
+  site_bucket_arn   = module.frontend.bucket_arn
+}
+
+# Alternativa del laboratorio anterior (GitHub Actions + OIDC). Desactivada por defecto.
 module "github_oidc" {
+  count  = var.enable_github_actions ? 1 : 0
   source = "./modules/github_oidc"
 
   name                 = var.project

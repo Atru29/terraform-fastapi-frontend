@@ -89,3 +89,9 @@ variable "frontend_repository_id" {
   type        = number
   default     = null
 }
+
+variable "enable_github_actions" {
+  description = "Crear también el rol OIDC para GitHub Actions (laboratorio anterior)"
+  type        = bool
+  default     = false
+}

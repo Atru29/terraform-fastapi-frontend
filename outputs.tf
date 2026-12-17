@@ -11,7 +11,19 @@ output "cloudfront_distribution_id" {
 }
 
 output "github_actions_role_arn" {
-  value = module.github_oidc.role_arn
+  value = try(module.github_oidc[0].role_arn, null)
+}
+
+output "pipeline_name" {
+  value = module.codepipeline.pipeline_name
+}
+
+output "github_connection_arn" {
+  value = module.codepipeline.connection_arn
+}
+
+output "github_connection_status" {
+  value = module.codepipeline.connection_status
 }
 
 output "ecr_repository_url" {
